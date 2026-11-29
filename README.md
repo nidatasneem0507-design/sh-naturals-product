@@ -1,0 +1,1 @@
+# sh-naturals-product
