@@ -116,10 +116,11 @@ const SITE = {
     jarColor: "#d9962a",
     image: "assets/ghee-jar.png",
     products: [
-      { size: "250 ml", price: 349,  mrp: 399,  description: "A perfect everyday jar for small families. Ideal for dal, roti, rice and sweets." },
-      { size: "500 ml", price: 649,  mrp: 749,  description: "Our most loved size. Pure, aromatic ghee for daily cooking and festive recipes." },
-      { size: "1 L",    price: 1199, mrp: 1399, description: "Best value for big families. Made in small batches and sealed fresh for you." },
-    ],
+    { size: "250 ml", image: "assets/Screenshot 2026-12-10 163634.png", price: 349, mrp: 399, description: "A perfect everyday jar for small families. Ideal for dal, roti, rice and sweets." },
+
+{ size: "500 ml", image: "assets/Screenshot 2026-12-10 163643.png", price: 649, mrp: 749, description: "Our most loved size. Pure, aromatic ghee for daily cooking and festive recipes." },
+
+{ size: "1 L", image: "assets/Screenshot 2026-12-10 163650.png", price: 1199, mrp: 1399, description: "Best value for big families. Made in small batches and sealed fresh for you." },
   },
   honey: {
     name: "Pure Natural Honey",
@@ -127,9 +128,11 @@ const SITE = {
     jarColor: "#e8a317",
     image: "assets/honey-jar.png",
     products: [
-      { size: "250 g", price: 249, mrp: 299, description: "A gentle sweetness for tea, warm water and breakfast. Perfect for trying our honey." },
-      { size: "500 g", price: 449, mrp: 529, description: "Our favourite everyday size. Smooth, golden and naturally rich." },
-      { size: "1 kg",  price: 849, mrp: 999, description: "The family pack. Best value for daily use and gifting." },
+      { size: "250 g", image: "assets/SH Naturals Homepage – 10 Dec 2026, 4.45 pm.png", price: 249, mrp: 299, description: "A gentle sweetness for tea, warm water and breakfast. Perfect for trying our honey." },
+
+{ size: "500 g", image: "assets/SH Naturals Homepage – 10 Dec 2026, 4.47 pm.png", price: 449, mrp: 529, description: "Our favourite everyday size. Smooth, golden and naturally rich." },
+
+{ size: "1 kg", image: "assets/SH Naturals Homepage – 10 Dec 2026, 4.48 pm.png", price: 849, mrp: 999, description: "The family pack. Best value for daily use and gifting." },
     ],
   },
 };
@@ -143,8 +146,8 @@ const HEART = '<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6
 
 function jarHTML(p, theme){
   // Uses your product photo when `image` is set in SITE; otherwise draws a CSS jar.
-  if (theme.image) {
-    return `<div class="photo-card"><img src="${theme.image}" alt="${theme.name} ${p.size}" loading="lazy"><span class="size-tag">${p.size}</span></div>`;
+ if (p.image) {
+    return `<div class="photo-card"><img src="${p.image}" alt="${theme.name} ${p.size}" loading="lazy"><span class="size-tag">${p.size}</span></div>`;
   }
   const color = p.color || theme.jarColor;
   return `<div class="jar" style="--jar:${color}">
